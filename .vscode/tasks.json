@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build project PDF",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "$env:PATH = 'C:\\Users\\saima\\AppData\\Local\\Pandoc;' + $env:PATH; jupyter nbconvert --to latex --template-file report_template.tex.j2 --no-prompt project-design.ipynb; pdflatex -interaction=nonstopmode project-design.tex; pdflatex -interaction=nonstopmode project-design.tex; Remove-Item project-design.aux,project-design.log,project-design.out -ErrorAction SilentlyContinue"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "detail": "Convert project-design.ipynb to a styled LaTeX report and compile it to project-design.pdf."
+        }
+    ]
+}

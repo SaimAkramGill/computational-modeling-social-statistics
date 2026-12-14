@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+
+\definecolor{accent}{HTML}{1F3C88}
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0em}{}
+\titlespacing{\section}{0pt}{0.8em}{0.2em}
+\setlength{\parskip}{0.4em}
+\linespread{1.08}
+\pagestyle{empty}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\large Graz University of Technology\par}
+\vspace{0.3cm}
+{\large\itshape Computational Methods for Statistics\par}
+\vspace{2.2cm}
+{\color{accent}\Huge\bfseries Project Proposal\par}
+\vspace{1.0cm}
+{\LARGE Perceived Health Risk and Psychological\\[0.3em] Distress during the First COVID-19\\[0.3em] Lockdown in Austria\par}
+\vspace{1.0cm}
+{\large Dataset: Austrian Corona Panel Project (ACPP), AUSSDA\par}
+\vspace{2.2cm}
+
+{\large\bfseries Group Members\par}
+\vspace{0.6cm}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7cm} >{\raggedright\arraybackslash}p{4cm}}
+\hline
+\textbf{Name} & \textbf{Matriculation No.} \\
+\hline
+Muhammad Saim Akram & 12344542 \\
+\rule{0pt}{2.2ex}Yeakub Ali   & \dotfill \\
+\rule{0pt}{2.2ex}Amanda Deliu & \dotfill \\
+\rule{0pt}{2.2ex}MD Sakib Ahamed Sohag & \dotfill \\
+\hline
+\end{tabular}
+
+\vfill
+{\large\today\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% Proposal (one page)
+% ---------------------------------------------------------------------------
+\begin{center}
+    {\color{accent}\Large\bfseries Project Proposal}\\[0.3em]
+    {\normalsize Perceived Health Risk and Psychological Distress during the First COVID-19 Lockdown in Austria}\\[0.3em]
+    {\small Dataset: Austrian Corona Panel Project (ACPP), AUSSDA}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+\section{Idea and Main Task}
+We study whether people who felt more at risk from COVID-19 also felt worse mentally during the first lockdown. \emph{Research question: In Wave~1 (April 2020), do Austrian adults who see a large personal health risk report higher depressiveness than those who see a small risk?}
+
+\section{Dataset and Pre-Processing}
+We use the ACPP (AUSSDA, DOI: \href{https://doi.org/10.11587/P5YJ0O}{10.11587/P5YJ0O}; 3{,}857 respondents, about 1{,}500 in Wave~1). We take the health-risk item (\texttt{W1\_Q9A1}) and four mood items (\texttt{W1\_Q25A2/A4/A6/A7}), recode the ``don't know/no answer'' codes (88/99) as missing, drop incomplete rows, and average the mood items into one depressiveness score.
+
+\section{Methods}
+Because the answers are Likert scales and not normal, we compare the two risk groups with the \textbf{Mann--Whitney U test} and use \textbf{bootstrapping} for a confidence interval.
+
+\section{Evaluation}
+We report the hypotheses, the p-value, and a bootstrapped effect size with a 95\% confidence interval.
+
+\section{Work Split}
+Member~A: cleaning and exploration. Member~B: testing and bootstrapping. Both: interpretation and writing.
+
+\vspace{1em}
+\hrule
+\vspace{0.5em}
+
+\end{document}

@@ -1,0 +1,42 @@
+((*- extends 'index.tex.j2' -*))
+
+%% Professional report styling for the CMS project proposal.
+
+((* block docclass *))
+\documentclass[11pt,a4paper]{article}
+((* endblock docclass *))
+
+((* block packages *))
+((( super() )))
+\usepackage{parskip}
+\usepackage{titlesec}
+\definecolor{accent}{HTML}{1F3C88}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{0.55em}
+\linespread{1.08}
+((* endblock packages *))
+
+((* block margins *))
+\geometry{a4paper,tmargin=2.5cm,bmargin=2.5cm,lmargin=2.5cm,rmargin=2.5cm}
+((* endblock margins *))
+
+((* block maketitle *))
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\color{accent}\Huge\bfseries Computational Methods for Statistics\par}
+\vspace{0.8cm}
+{\LARGE Final Project Proposal\par}
+\vspace{1.5cm}
+{\large Perceived Health Risk and Psychological Distress\\[0.3em]
+during the First COVID-19 Lockdown in Austria\par}
+\vspace{1.2cm}
+{\large Dataset: Austrian Corona Panel Project (ACPP), AUSSDA\par}
+\vspace{2cm}
+{\large Graz University of Technology\par}
+\vspace{0.4cm}
+{\large\today\par}
+\vfill
+\end{titlepage}
+((* endblock maketitle *))
