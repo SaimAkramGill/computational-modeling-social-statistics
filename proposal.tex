@@ -67,19 +67,26 @@ Muhammad Saim Akram & 12344542 \\
 \vspace{0.8em}
 
 \section{Idea and Main Task}
-We study whether people who felt more at risk from COVID-19 also felt worse mentally during the first lockdown. \emph{Research question: In Wave~1 (April 2020), do Austrian adults who see a large personal health risk report higher depressiveness than those who see a small risk?}
+We want to see whether people who feel at higher risk from COVID-19 also feel more depressed during the first lockdown. \emph{ Our research question is: In Wave 1 (April 2020), do Austrian adults with very large or large personal health risk report higher depressiveness than adults with small or very small risk?} \(\mathrm{H_0}\): both groups have the same depressiveness. \(\mathrm{H_1}\): the high-risk group has higher depressiveness.
 
 \section{Dataset and Pre-Processing}
-We use the ACPP (AUSSDA, DOI: \href{https://doi.org/10.11587/P5YJ0O}{10.11587/P5YJ0O}; 3{,}857 respondents, about 1{,}500 in Wave~1). We take the health-risk item (\texttt{W1\_Q9A1}) and four mood items (\texttt{W1\_Q25A2/A4/A6/A7}), recode the ``don't know/no answer'' codes (88/99) as missing, drop incomplete rows, and average the mood items into one depressiveness score.
+We use Austrian Corona Panel Project (ACPP) from AUSSDA (DOI: \href{https://doi.org/10.11587/P5YJ0O}{10.11587/P5YJ0O}), \texttt{W1\_Q9A1}, and \texttt{W1\_Q25A2/A4/A6/A7}. We use one health-risk question and four mood questions. We will change answers 88 and 99 to missing, remove neutral-risk and incomplete responses, and calculate an average mood score.
 
 \section{Methods}
-Because the answers are Likert scales and not normal, we compare the two risk groups with the \textbf{Mann--Whitney U test} and use \textbf{bootstrapping} for a confidence interval.
+Because the data are not normally distributed, we will use the Mann–Whitney U test. We will also use bootstrapping with 10,000 samples to estimate a rank-biserial correlation and a 95% confidence interval.
 
 \section{Evaluation}
-We report the hypotheses, the p-value, and a bootstrapped effect size with a 95\% confidence interval.
+We want to find the direction and size of the difference between the two groups. We will report group sizes, medians, the p-value, effect size, and confidence interval. We will not rely on the p-value alone.
 
 \section{Work Split}
-Member~A: cleaning and exploration. Member~B: testing and bootstrapping. Both: interpretation and writing.
+Saim: cleaning/coding; Amanda: exploration; Yeakub: testing and bootstrapping; Sakib: interpretation and reporting.
+
+\begin{thebibliography}{9}
+\bibitem{acpp}
+Kittel, B., Kritzinger, S., Boomgaarden, H., Prainsack, B., Eberl, J.-M., Kalleitner, F., Lebernegg, N.~S., Partheym\"uller, J., Plescia, C., Schiestl, D.~W., and Schlogl, L. (2020).
+\emph{Austrian Corona Panel Project (OA edition)}. AUSSDA. \href{https://doi.org/10.11587/P5YJ0O}{doi:10.11587/P5YJ0O}.
+\end{thebibliography}
+
 
 \vspace{1em}
 \hrule
